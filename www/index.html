@@ -1,137 +1,179 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>GigNotes</title><link rel="manifest" href="./manifest.json"><meta name="theme-color" content="#0f172a">
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Setlist - 1st Set Acoustic</title>
 <style>
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;font-family:-apple-system,system-ui,Segoe UI,Roboto,sans-serif;background:#f1f5f9;color:#0f172a;padding-bottom:70px}
-header{position:sticky;top:0;background:#0f172a;color:#fff;padding:14px 16px 12px;z-index:10}header h1{margin:0;font-size:24px}header p{margin:2px 0 0;font-size:11px;letter-spacing:.14em;opacity:.8}
-.search{margin:12px 16px 0} .search input{width:100%;padding:12px 14px;border-radius:14px;border:1px solid #e2e8f0;font-size:15px;outline:none;background:#fff}
-.section{padding:0 16px}.sec-title{font-weight:800;margin:14px 0 10px;font-size:14px;letter-spacing:.06em}
-.box{background:#fff;border-radius:16px;height:86px;display:flex;align-items:center;gap:10px;padding:0 12px;margin-bottom:11px;box-shadow:0 1px 3px rgba(0,0,0,.06);cursor:pointer;touch-action:pan-y}
-.setlist-box{margin-bottom:12px}.box .thumb{width:52px;height:52px;border-radius:12px;background:#0f172a;color:#fff;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
-.box .meta{flex:1;min-width:0}.box .meta b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.box .meta span{font-size:12px;color:#64748b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
-.handle{font-size:22px;padding:8px;color:#94a3b8;touch-action:none;user-select:none}
-.pill{border:1px solid #cbd5e1;background:#fff;border-radius:999px;padding:9px 16px;font-weight:700;cursor:pointer}
-.pill.green{background:#16a34a;color:#fff;border-color:#16a34a}.pill.red{background:#dc2626;color:#fff;border-color:#dc2626}
-.topbar{display:flex;align-items:center;gap:10px;padding:12px 16px;background:#0f172a;color:#fff;position:sticky;top:0;z-index:10}.topbar button{background:none;border:none;color:#fff;font-size:22px}.topbar h2{margin:0;font-size:18px;flex:1}
-.note-card{background:#fff;border-radius:16px;padding:14px;margin:0 16px 12px;box-shadow:0 1px 3px rgba(0,0,0,.06);white-space:pre-wrap}
-.modal{position:fixed;inset:0;background:rgba(0,0,0,.4);display:flex;align-items:flex-end;z-index:50}.sheet{background:#fff;width:100%;border-radius:20px 20px 0 0;padding:16px;padding-bottom:28px;max-height:85vh;overflow:auto}
-.sheet input,.sheet textarea{width:100%;padding:12px;border:1px solid #e2e8f0;border-radius:12px;font-size:16px;outline:none}
-.fontbar{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #e2e8f0;display:flex;align-items:center;justify-content:space-between;padding:12px 16px;z-index:20}.fontbar button{border:1px solid #cbd5e1;background:#fff;border-radius:999px;padding:8px 16px;font-weight:800}
-footer{position:fixed;bottom:0;left:0;right:0;background:#f1f5f9;text-align:center;font-size:11px;color:#64748b;padding:8px;z-index:5}
-.hidden{display:none!important}.dragging{opacity:.6}.dragover{outline:2px solid #16a34a}
-</style></head><body>
-<div id="app"></div><div id="modal"></div>
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{background:#070A16;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:#fff;display:flex;justify-content:center}
+  .app{width:100%;max-width:390px;min-height:100vh;background:#0A0E1E;padding:14px 16px 90px;position:relative;overflow:hidden}
+  .topbar{display:flex;justify-content:space-between;align-items:center;padding:6px 0 14px}
+  .brand{display:flex;align-items:center;gap:9px}
+  .brand-icon{width:32px;height:32px;background:#FF5A5A;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:17px}
+  .brand b{font-size:23px;letter-spacing:-.3px}
+  .add-notes{background:#232C4A;border:1px solid #354066;color:#E8EBF5;padding:9px 14px;border-radius:20px;font-size:13.5px;font-weight:600;display:flex;gap:6px;align-items:center}
+  .title{font-size:28px;font-weight:800;margin:10px 0 5px;letter-spacing:-.3px}
+  .meta{font-size:13.5px;color:#9AA0B5;display:flex;gap:8px;align-items:center;margin-bottom:18px}
+  .meta b{color:#fff}
+  .dot{width:3px;height:3px;background:#5A647E;border-radius:50%}
+  .pill{font-size:11px;background:#1E2740;border:1px solid #2E3A5E;padding:4px 9px;border-radius:20px;color:#CBD2E8}
+  .list{display:flex;flex-direction:column;gap:12px}
+  .box{width:100%;height:86px;background:#1E2740;border-radius:16px;padding:16px;display:flex;align-items:center;justify-content:space-between;position:relative;user-select:none;touch-action:pan-y;transition:transform .18s ease,background .18s,opacity .18s;border:1px solid rgba(255,255,255,.04)}
+  .box-left{flex:1;min-width:0}
+  .box-left h2{font-size:22px;font-weight:700;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .box-left p{font-size:15px;color:#9AA0B5;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .handle{width:28px;height:44px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;margin-left:12px;flex-shrink:0;cursor:grab;touch-action:none}
+  .handle i{display:block;width:20px;height:3px;background:#8A91A8;border-radius:2px}
+  .box.dragging{transform:scale(1.03);background:#2B365A;box-shadow:0 14px 32px rgba(0,0,0,.55);z-index:20;border-color:#4A5A8A}
+  .box.ghost{opacity:.3;border:2px dashed #4A5A8A;background:transparent}
+  .hint{text-align:center;color:#8A91A8;font-size:13px;margin-top:20px;line-height:1.4}
+  .hint b{color:#CBD2E8}
+  .bottom-nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:390px;height:72px;background:#12182E;border-top:1px solid #1E2740;display:flex;justify-content:space-around;align-items:center;padding-bottom:8px;z-index:50}
+  .nav-item{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;color:#8A91A8}
+  .nav-item.active{color:#fff}
+  .nav-item span{font-size:21px}
+  .fab{width:52px;height:52px;background:#FF5A5A;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;margin-top:-28px;border:4px solid #0A0E1E;box-shadow:0 6px 18px rgba(255,90,90,.4)}
+  @media (max-width:360px){.app{padding-left:12px;padding-right:12px}.title{font-size:26px}.box-left h2{font-size:20px}}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="topbar">
+    <div class="brand"><div class="brand-icon">🎵</div><b>Setlist</b></div>
+    <div class="add-notes">+ Add Notes</div>
+  </div>
+  <div class="title">1st Set Acoustic</div>
+  <div class="meta"><span>Setlist A1</span><div class="dot"></div><b id="count">7 songs</b><span class="pill">Acoustic</span></div>
+  <div class="list" id="list">
+    <div class="box"><div class="box-left"><h2>Drive</h2><p>Sometimes, I feel the fear of...</p></div><div class="handle" aria-label="Hold and drag to reorder"><i></i><i></i><i></i></div></div>
+    <div class="box"><div class="box-left"><h2>Entersandman</h2><p>Say your prayers, little one...</p></div><div class="handle" aria-label="Hold and drag to reorder"><i></i><i></i><i></i></div></div>
+    <div class="box"><div class="box-left"><h2>Careless Whisper</h2><p>I feel so unsure...</p></div><div class="handle" aria-label="Hold and drag to reorder"><i></i><i></i><i></i></div></div>
+    <div class="box"><div class="box-left"><h2>Wonder Wall</h2><p>Today is gonna be the day...</p></div><div class="handle" aria-label="Hold and drag to reorder"><i></i><i></i><i></i></div></div>
+    <div class="box"><div class="box-left"><h2>Fix You</h2><p>When you try your best but...</p></div><div class="handle" aria-label="Hold and drag to reorder"><i></i><i></i><i></i></div></div>
+    <div class="box"><div class="box-left"><h2>Perfect</h2><p>I found a love for me...</p></div><div class="handle" aria-label="Hold and drag to reorder"><i></i><i></i><i></i></div></div>
+    <div class="box"><div class="box-left"><h2>Yellow</h2><p>Look at the stars...</p></div><div class="handle" aria-label="Hold and drag to reorder"><i></i><i></i><i></i></div></div>
+  </div>
+  <div class="hint">Tap to remove a song &nbsp;•&nbsp; <b>Hold to drag & reorder</b></div>
+</div>
+<div class="bottom-nav">
+  <div class="nav-item active"><span>🏠</span>Home</div>
+  <div class="nav-item"><span>🎸</span>Setlists</div>
+  <div class="fab">+</div>
+  <div class="nav-item"><span>🔍</span>Search</div>
+  <div class="nav-item"><span>👤</span>Profile</div>
+</div>
 <script>
-let state=JSON.parse(localStorage.getItem('gignotes-v1')||'null')||{notes:[
-{id:'n1',title:'Careless Whisper',content:'Tempo: slow, steady groove\nIntro: soft sax lead - leave space',setlistId:'s1'},
-{id:'n2',title:'Always',content:'Tempo: mid, warm\nChorus: lift, open hi-hat',setlistId:'s1'},
-{id:'n3',title:'Here With Me',content:'Verse: soft, Verse 2: build\nBridge: big fill',setlistId:'s2'},
-{id:'n4',title:'All of Me',content:'Piano intro, drums enter chorus\nKeep it soft',setlistId:'s2'},
-{id:'n5',title:"Say You Won't Let Go",content:'Acoustic feel, steady groove\nOutro: fade',setlistId:'s2'}],
-setlists:[{id:'s1',name:'Setlist A1'},{id:'s2',name:'1st Set Acoustic'},{id:'s3',name:'Set 2nd Rock'}],
-view:'main',currentSetlist:null,currentNote:null,query:'',fontSize:21,hidden:{}};
-function save(){localStorage.setItem('gignotes-v1',JSON.stringify(state));}
-function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;')}
-let dragId=null,dragType=null;
-function render(){
- const app=document.getElementById('app');let q=state.query.toLowerCase();
- if(state.view==='main'){
-  let notes=state.notes.filter(n=>!state.hidden[n.id]&&(!q||n.title.toLowerCase().includes(q)||n.content.toLowerCase().includes(q)));
-  app.innerHTML=`<header><h1>GigNotes</h1><p>MUSICIAN APP</p></header>
-  <div class="search"><input id="q" placeholder="Search notes..." value="${esc(state.query)}"></div>
-  <div class="section"><div class="sec-title">${notes.length} NOTES</div>
-  ${notes.map(n=>`<div class="box" data-note="${n.id}"><div class="thumb">♪</div><div class="meta"><b>${esc(n.title)}</b><span>${esc(n.content.split('\n')[0]||'')}</span></div><span class="handle" data-handle-note="${n.id}">⋮</span></div>`).join('')}
-  <div style="display:flex;gap:10px;margin-top:6px"><button class="pill" id="addNoteMain">+ Add Notes</button><button class="pill" id="goSetlists">Setlists →</button></div></div>
-  <footer>Drumwell ProApp GigNotes App For Musicians diowell218@gmail.com</footer>`;
- } else if(state.view==='setlists'){
-  let lists=state.setlists.filter(s=>!q||s.name.toLowerCase().includes(q));
-  app.innerHTML=`<div class="topbar"><button id="backMain">←</button><h2>Setlists</h2><button class="pill" id="addSetlistBtn" style="background:#fff;color:#0f172a">+ Add Setlist</button></div>
-  <div class="search"><input id="q" placeholder="Search setlists..." value="${esc(state.query)}"></div>
-  <div class="section" style="margin-top:12px">${lists.map(s=>{let c=state.notes.filter(n=>n.setlistId===s.id).length;return `<div class="box setlist-box" data-setlist="${s.id}"><div class="thumb">♪</div><div class="meta"><b>${esc(s.name)}</b><span>${c} notes</span></div><span class="handle" data-handle-setlist="${s.id}">⋮</span></div>`}).join('')}
-  ${lists.length===0?'<p style="color:#64748b">No setlists yet. Tap + Add Setlist.</p>':''}</div>
-  <footer>Setlists Drumwell ProApp GigNotes App For Musicians diowell218@gmail.com</footer>`;
- } else if(state.view==='detail'){
-  let s=state.setlists.find(x=>x.id===state.currentSetlist); if(!s){state.view='setlists';return render();}
-  let notes=state.notes.filter(n=>n.setlistId===s.id&&!state.hidden[n.id]&&(!q||n.title.toLowerCase().includes(q)));
-  app.innerHTML=`<div class="topbar"><button id="backSetlists">←</button><h2>${esc(s.name)}</h2><button class="pill" id="addNoteBtn" style="background:#fff;color:#0f172a">+ Add Notes</button></div>
-  <div class="search"><input id="q" placeholder="Search notes..." value="${esc(state.query)}"></div>
-  <div class="section" style="margin-top:12px">${notes.map(n=>`<div class="box" data-note="${n.id}"><div class="thumb">♪</div><div class="meta"><b>${esc(n.title)}</b><span>${esc((n.content||'').split('\n')[0])}</span></div><span class="handle" data-handle-note="${n.id}">⋮</span></div>`).join('')}
-  ${notes.length===0?'<p style="color:#64748b">Empty. Tap + Add Notes.</p>':''}<p style="font-size:12px;color:#64748b">Swipe left on a note to hide it. Swipe right to bring it back. Drag ⋮ to reorder.</p></div>
-  <footer>Setlists Drumwell ProApp GigNotes App For Musicians diowell218@gmail.com</footer>`;
- } else if(state.view==='note'){
-  let n=state.notes.find(x=>x.id===state.currentNote); if(!n){state.view='main';return render();}
-  app.innerHTML=`<div class="topbar"><button id="backDetail">←</button><h2>${esc(n.title)}</h2><button id="editNoteBtn" style="background:#fff;color:#0f172a;border:none;border-radius:999px;padding:8px 14px;font-weight:700">Edit</button></div>
-  <div style="padding:16px"><div style="font-size:${state.fontSize}px;white-space:pre-wrap;background:#fff;border-radius:16px;padding:16px;min-height:200px" id="noteContent">${esc(n.content)}</div></div>
-  <div class="fontbar"><button id="fontMinus">A-</button><span>Font Size · ${state.fontSize}px</span><button id="fontPlus">A+</button></div>`;
- }
- bind();
+const list = document.getElementById('list');
+let activeBox = null;
+let holdTimer = null;
+let dragging = false;
+let startY = 0;
+let startX = 0;
+let pointerId = null;
+let suppressClick = false;
+
+function updateCount(){
+  document.getElementById('count').textContent = list.querySelectorAll('.box').length + ' songs';
 }
-function bind(){
- let q=document.getElementById('q'); if(q){q.oninput=e=>{state.query=e.target.value;save();render();let inp=document.getElementById('q');if(inp){inp.focus();inp.setSelectionRange(inp.value.length,inp.value.length);}}}
- document.querySelectorAll('[data-note]').forEach(el=>{el.onclick=e=>{if(e.target.closest('[data-handle-note]'))return;state.currentNote=el.dataset.note;state.view='note';save();render();}});
- document.querySelectorAll('[data-setlist]').forEach(el=>{el.onclick=e=>{if(e.target.closest('[data-handle-setlist]'))return;state.currentSetlist=el.dataset.setlist;state.view='detail';save();render();}});
- // handle tap = remove, drag = reorder
- document.querySelectorAll('[data-handle-note]').forEach(h=>{h.onclick=e=>{e.stopPropagation();let id=h.dataset.handleNote;if(confirm('Remove this note?')){state.notes=state.notes.filter(n=>n.id!==id);save();render();}};});
- document.querySelectorAll('[data-handle-setlist]').forEach(h=>{h.onclick=e=>{e.stopPropagation();let id=h.dataset.handleSetlist;if(confirm('Remove this setlist?')){state.setlists=state.setlists.filter(s=>s.id!==id);state.notes=state.notes.filter(n=>n.setlistId!==id);save();render();}};});
- // drag reorder via handle - touch
- document.querySelectorAll('.handle').forEach(h=>{h.addEventListener('touchstart',e=>{dragId=h.dataset.handleNote||h.dataset.handleSetlist;dragType=h.dataset.handleNote?'note':'setlist';}, {passive:true});});
- // swipe: left on detail -> back, left on setlists -> main, left on note -> hide, right -> unhide
- let startX=null; document.body.ontouchstart=e=>{startX=e.touches[0].clientX;}; document.body.ontouchend=e=>{if(startX===null)return;let dx=e.changedTouches[0].clientX-startX;
-  if(dx<-80){ if(state.view==='detail'){state.view='setlists';save();render();} else if(state.view==='setlists'){state.view='main';save();render();} else if(state.view==='note'){let n=state.notes.find(x=>x.id===state.currentNote); if(n){state.hidden[n.id]=true; state.view='detail'; state.currentSetlist=n.setlistId; save(); render();}} }
-  if(dx>80){ let hid=Object.keys(state.hidden).find(k=>state.hidden[k]); if(hid&&state.view!=='note'){state.hidden[hid]=false; save(); render();} }
-  startX=null;};
- let b; const go=id=>{b=document.getElementById(id); if(b) b.onclick=()=>{closeModal();}};
- let addNoteMain=document.getElementById('addNoteMain'); if(addNoteMain) addNoteMain.onclick=()=>openAddNote(null);
- let goSetlists=document.getElementById('goSetlists'); if(goSetlists) goSetlists.onclick=()=>{state.view='setlists';save();render();};
- let backMain=document.getElementById('backMain'); if(backMain) backMain.onclick=()=>{state.view='main';save();render();};
- let backSetlists=document.getElementById('backSetlists'); if(backSetlists) backSetlists.onclick=()=>{state.view='setlists';save();render();};
- let backDetail=document.getElementById('backDetail'); if(backDetail) backDetail.onclick=()=>{state.view=state.notes.find(n=>n.id===state.currentNote)?.setlistId?'detail':'main';save();render();};
- let addSetlistBtn=document.getElementById('addSetlistBtn'); if(addSetlistBtn) addSetlistBtn.onclick=()=>openAddSetlist();
- let addNoteBtn=document.getElementById('addNoteBtn'); if(addNoteBtn) addNoteBtn.onclick=()=>openAddNote(state.currentSetlist);
- let editNoteBtn=document.getElementById('editNoteBtn'); if(editNoteBtn) editNoteBtn.onclick=()=>openEditNote();
- let fm=document.getElementById('fontMinus'); if(fm) fm.onclick=()=>{state.fontSize=Math.max(12,state.fontSize-1);save();render();};
- let fp=document.getElementById('fontPlus'); if(fp) fp.onclick=()=>{state.fontSize=Math.min(36,state.fontSize+1);save();render();};
- // drag reorder - HTML5 draggable on boxes via handle mousedown: simple reorder by long-press swap using prompt-free drag: use drag events
- document.querySelectorAll('.box').forEach(box=>{
-   box.draggable=true;
-   box.ondragstart=e=>{dragId=box.dataset.note||box.dataset.setlist; dragType=box.dataset.note?'note':'setlist';};
-   box.ondragover=e=>{e.preventDefault(); box.classList.add('dragover');};
-   box.ondragleave=()=>box.classList.remove('dragover');
-   box.ondrop=e=>{e.preventDefault();let target=box.dataset.note||box.dataset.setlist; if(!dragId||dragId===target)return;
-     if(dragType==='setlist'){let a=state.setlists.findIndex(s=>s.id===dragId),b=state.setlists.findIndex(s=>s.id===target);let [it]=state.setlists.splice(a,1);state.setlists.splice(b,0,it);}
-     else{let a=state.notes.findIndex(n=>n.id===dragId),b=state.notes.findIndex(n=>n.id===target);let [it]=state.notes.splice(a,1);state.notes.splice(b,0,it);}
-     save();render();};
- });
+
+function clearHold(){
+  if(holdTimer !== null){
+    clearTimeout(holdTimer);
+    holdTimer = null;
+  }
 }
-function closeModal(){document.getElementById('modal').innerHTML='';}
-function openAddSetlist(){
- document.getElementById('modal').innerHTML=`<div class="modal"><div class="sheet"><div style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:0">Add Setlist</h3><button class="pill" onclick="document.getElementById('modal').innerHTML=''">✕</button></div><p style="font-size:12px;color:#64748b">SETLIST NAME</p><input id="newSetlistName" placeholder="Setlist name"><p style="font-size:12px;color:#64748b">The new setlist starts empty. Add notes after you create it.</p><button class="pill green" id="saveSetlistBtn" style="width:100%;padding:12px">Save Setlist</button><button class="pill" id="cancelSetlist" style="width:100%;padding:12px;margin-top:8px">Cancel</button></div></div>`;
- document.getElementById('newSetlistName').focus();
- document.getElementById('cancelSetlist').onclick=closeModal;
- document.getElementById('saveSetlistBtn').onclick=()=>{
-   let name=(document.getElementById('newSetlistName').value||'').trim()||'Untitled Setlist';
-   let ns={id:'s'+Date.now(),name:name};
-   state.setlists.push(ns); save(); closeModal(); state.view='setlists'; state.query=''; render();
- };
+
+function finishDrag(){
+  clearHold();
+  if(activeBox && dragging){
+    activeBox.classList.remove('dragging');
+    if(navigator.vibrate) navigator.vibrate(15);
+    suppressClick = true;
+    setTimeout(()=>{ suppressClick = false; }, 350);
+  }
+  dragging = false;
+  activeBox = null;
+  pointerId = null;
 }
-function openAddNote(setlistId){
- document.getElementById('modal').innerHTML=`<div class="modal"><div class="sheet"><div style="display:flex;justify-content:space-between"><h3 style="margin:0">Add Notes</h3><button class="pill" onclick="document.getElementById('modal').innerHTML=''">✕</button></div><p style="font-size:12px;color:#64748b">TITLE</p><input id="newNoteTitle" placeholder="Note title"><p style="font-size:12px;color:#64748b">CONTENT</p><textarea id="newNoteContent" rows="6" placeholder="Write your note..."></textarea><button class="pill green" id="saveNoteBtn" style="width:100%;padding:12px;margin-top:10px">Save</button><button class="pill" id="cancelNote" style="width:100%;padding:12px;margin-top:8px">Cancel</button></div></div>`;
- document.getElementById('newNoteTitle').focus();
- document.getElementById('cancelNote').onclick=closeModal;
- document.getElementById('saveNoteBtn').onclick=()=>{
-   let t=(document.getElementById('newNoteTitle').value||'').trim()||'Untitled Note';
-   let c=document.getElementById('newNoteContent').value||'';
-   state.notes.push({id:'n'+Date.now(),title:t,content:c,setlistId:setlistId||state.currentSetlist||null});
-   save(); closeModal(); render();
- };
-}
-function openEditNote(){
- let n=state.notes.find(x=>x.id===state.currentNote); if(!n)return;
- // Edit must not move text, only cursor appears - use textarea with value, keep focus, no re-render while typing
- document.getElementById('modal').innerHTML=`<div class="modal"><div class="sheet"><h3 style="margin:0">Edit Note</h3><p style="font-size:12px;color:#64748b">TITLE</p><input id="editTitle" value="${esc(n.title)}"><p style="font-size:12px;color:#64748b">CONTENT</p><textarea id="editContent" rows="8">${esc(n.content)}</textarea><button class="pill green" id="saveEditBtn" style="width:100%;padding:12px;margin-top:10px">Save</button><button class="pill" id="cancelEdit" style="width:100%;padding:12px;margin-top:8px">Cancel</button></div></div>`;
- let ta=document.getElementById('editContent'); ta.focus(); ta.setSelectionRange(ta.value.length,ta.value.length);
- document.getElementById('cancelEdit').onclick=closeModal;
- document.getElementById('saveEditBtn').onclick=()=>{n.title=document.getElementById('editTitle').value||n.title; n.content=document.getElementById('editContent').value; save(); closeModal(); render();};
-}
-render();
-</script></body></html>
+
+list.querySelectorAll('.box').forEach(box=>{
+  const handle = box.querySelector('.handle');
+
+  handle.addEventListener('pointerdown', e=>{
+    if(e.pointerType === 'mouse' && e.button !== 0) return;
+    clearHold();
+    activeBox = box;
+    pointerId = e.pointerId;
+    if(handle.setPointerCapture) handle.setPointerCapture(e.pointerId);
+    startY = e.clientY;
+    startX = e.clientX;
+    dragging = false;
+
+    holdTimer = setTimeout(()=>{
+      if(!activeBox) return;
+      dragging = true;
+      activeBox.classList.add('dragging');
+      if(navigator.vibrate) navigator.vibrate(25);
+    }, 450);
+  });
+
+  handle.addEventListener('pointermove', e=>{
+    if(!activeBox || e.pointerId !== pointerId) return;
+    const dx = Math.abs(e.clientX - startX);
+    const dy = Math.abs(e.clientY - startY);
+
+    // If finger moves before hold completes, cancel long-press to avoid accidental drag.
+    if(!dragging && (dx > 10 || dy > 10)){
+      clearHold();
+      return;
+    }
+    if(!dragging) return;
+
+    e.preventDefault();
+    const siblings = [...list.querySelectorAll('.box:not(.dragging)')];
+    let placed = false;
+    for(const other of siblings){
+      const rect = other.getBoundingClientRect();
+      if(e.clientY < rect.top + rect.height / 2){
+        list.insertBefore(activeBox, other);
+        placed = true;
+        break;
+      }
+      if(e.clientY <= rect.bottom){
+        list.insertBefore(activeBox, other.nextSibling);
+        placed = true;
+        break;
+      }
+    }
+    if(!placed && siblings.length) list.appendChild(activeBox);
+  });
+
+  const endPointer = e=>{
+    if(pointerId !== null && e.pointerId !== pointerId) return;
+    finishDrag();
+  };
+  handle.addEventListener('pointerup', endPointer);
+  handle.addEventListener('pointercancel', endPointer);
+  handle.addEventListener('lostpointercapture', endPointer);
+
+  box.addEventListener('click', ()=>{
+    if(suppressClick || dragging) return;
+    const songTitle = box.querySelector('h2').innerText;
+    if(confirm('Remove "' + songTitle + '"?')){
+      box.style.transition='all .2s';
+      box.style.opacity='0';
+      box.style.transform='scale(.95)';
+      setTimeout(()=>{ box.remove(); updateCount(); },200);
+    }
+  });
+});
+
+document.addEventListener('pointerup', e=>{
+  if(pointerId !== null && e.pointerId === pointerId) finishDrag();
+});
+document.addEventListener('pointercancel', finishDrag);
+updateCount();
+</script>
+</body>
+</html>
